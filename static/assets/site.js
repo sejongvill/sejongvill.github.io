@@ -187,3 +187,19 @@
   o.addEventListener('click',function(){try{localStorage.removeItem('sv-auth');localStorage.removeItem('gotrue.user')}catch(e){}location.reload()});
   b.insertAdjacentElement('afterend',o);
 })();
+
+/* 새해 인사 팝업: data-until 시각 전까지만, '오늘 하루 보지 않기' 지원 */
+(function(){
+  var p=document.getElementById('nypop');if(!p)return;
+  var until=Date.parse(p.getAttribute('data-until')||'');
+  if(!until||Date.now()>=until)return;
+  var key='ny-hide',today=new Date().toISOString().slice(0,10);
+  try{if(localStorage.getItem(key)===today)return}catch(e){}
+  function close(){p.classList.remove('on');document.removeEventListener('keydown',esc)}
+  function esc(e){if(e.key==='Escape')close()}
+  p.classList.add('on');document.addEventListener('keydown',esc);
+  p.addEventListener('click',function(e){if(e.target===p)close()});
+  p.querySelector('.nypop-close').addEventListener('click',close);
+  p.querySelector('.nypop-today').addEventListener('click',function(){try{localStorage.setItem(key,today)}catch(e){}close()});
+  p.querySelector('.nypop-close').focus();
+})();
