@@ -276,8 +276,8 @@ home = f'''
 <div class="wrap"><div class="support">
 <div><div class="eyebrow" style="color:#f08a8f">WITH US</div><h2>여러분의 작은 정성이<br>세종빌에 큰 힘이 됩니다</h2><p>재정후원 · 저금통후원 · 1:1 결연후원<br>문의 행정지원팀 {TEL}</p></div>
 <div>{accts()}</div></div></div>'''
-# 새해 인사 팝업 — 2027년 1월 1일(신정)까지만 표시(그 뒤에는 자동으로 안 뜸). 끝나면 아래 NYPOP 줄과 이미지를 지워도 됨
-NYPOP = '''<div class="nypop" id="nypop" data-until="2027-01-02T00:00:00+09:00" role="dialog" aria-modal="true" aria-label="새해 인사"><div class="nypop-box"><img src="/assets/img/newyear2027.webp" alt="근하신년 2027 정미년. 사회복지법인 예일 이사장 정태춘, 세종빌 원장 정원용이 후원자님께 드리는 새해 인사" width="1264" height="848"><div class="nypop-bar"><button type="button" class="nypop-today">오늘 하루 보지 않기</button><button type="button" class="nypop-close">닫기 ✕</button></div></div></div>'''
+# 새해 인사 팝업 — 2026년 12월 24일부터 2027년 1월 15일까지만 표시(그 뒤에는 자동으로 안 뜸). 끝나면 아래 NYPOP 줄과 이미지를 지워도 됨
+NYPOP = '''<div class="nypop" id="nypop" data-from="2026-12-24T00:00:00+09:00" data-until="2027-01-16T00:00:00+09:00" role="dialog" aria-modal="true" aria-label="새해 인사"><div class="nypop-box"><img src="/assets/img/newyear2027.webp" alt="근하신년 2027 정미년. 사회복지법인 예일 이사장 정태춘, 세종빌 원장 정원용이 후원자님께 드리는 새해 인사" width="1264" height="848"><div class="nypop-bar"><button type="button" class="nypop-today">오늘 하루 보지 않기</button><button type="button" class="nypop-close">닫기 ✕</button></div></div></div>'''
 write('/index.html', page('', home + NYPOP))
 
 # ---------- 소개 ----------

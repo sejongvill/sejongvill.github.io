@@ -188,11 +188,12 @@
   b.insertAdjacentElement('afterend',o);
 })();
 
-/* 새해 인사 팝업: data-until 시각 전까지만, '오늘 하루 보지 않기' 지원 */
+/* 새해 인사 팝업: data-from 이후 data-until 전까지만, '오늘 하루 보지 않기' 지원 */
 (function(){
   var p=document.getElementById('nypop');if(!p)return;
   var until=Date.parse(p.getAttribute('data-until')||'');
-  if(!until||Date.now()>=until)return;
+  var from=Date.parse(p.getAttribute('data-from')||'')||0;
+  if(!until||Date.now()>=until||Date.now()<from)return;
   var key='ny-hide',today=new Date().toISOString().slice(0,10);
   try{if(localStorage.getItem(key)===today)return}catch(e){}
   function close(){p.classList.remove('on');document.removeEventListener('keydown',esc)}
