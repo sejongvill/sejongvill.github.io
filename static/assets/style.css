@@ -731,10 +731,6 @@ a.card{position:relative}
 .nypop-bar .nypop-close{background:#fff;color:var(--ink,#1F1D1B);font-weight:700}
 
 /* 온라인 입주상담 신청 */
-.qb{display:inline-block;margin-left:6px;background:var(--red);color:#fff;font-size:.72rem;font-weight:700;border-radius:20px;padding:2px 9px;vertical-align:2px;white-space:nowrap}
-.quick a:focus-visible .qb{background:#fff;color:#C8232C}
-@media (hover:hover){.quick a:hover .qb{background:#fff;color:#C8232C}}
-@media (max-width:900px){.quick .qb{margin-left:0}}
 .ap{max-width:880px;margin:0 auto;padding-bottom:48px}
 .ap form{display:grid;gap:16px;margin-top:16px}
 .ap-lead{line-height:1.9;color:var(--ink2);font-size:1.05rem}

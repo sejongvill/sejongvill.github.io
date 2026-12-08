@@ -250,10 +250,10 @@ home = f'''
 <div class="glass calli"><div class="h-since"><span>2003년부터 함께해 온</span></div>
 <h1 class="slogan"><img src="/assets/img/slogan.png" alt="서로를 존중하고 품어주고 사랑하는 행복한 보금자리" width="1000" height="554" fetchpriority="high"></h1>
 <p class="lead h-lead">이용자 한 분 한 분이 저마다의 속도로<br>배우고, 쉬고, 웃으며 함께 살아가는 곳<b>세종빌<i class="seal" aria-hidden="true">세종빌</i></b></p>
-<div class="cta"><a class="btn red" href="/about/video.html">▶ 소개 영상 보기</a><a class="btn line" href="/together/support.html">후원으로 함께하기</a></div></div>
+<div class="cta"><a class="btn red" href="/about/video.html">▶ 소개 영상 보기</a><a class="btn line" href="/apply.html">온라인 입소상담</a></div></div>
 </div></div></section>
 <nav class="quick" aria-label="바로가기"><div class="wrap">
-<a href="/admission.html"><div class="qi"><svg class="ico"><use href="#i-home"/></svg></div><div><b>입주 상담 <span class="qb">온라인 신청</span></b><small>조건 · 절차 · 신청</small></div></a>
+<a href="/admission.html"><div class="qi"><svg class="ico"><use href="#i-home"/></svg></div><div><b>입주 상담</b><small>조건 · 절차 · 신청</small></div></a>
 <a href="/together/support.html"><div class="qi"><svg class="ico"><use href="#i-heart"/></svg></div><div><b>후원 안내</b><small>계좌 복사 한 번으로</small></div></a>
 <a href="/together/volunteer.html"><div class="qi"><svg class="ico"><use href="#i-hand"/></svg></div><div><b>자원봉사</b><small>신청 · 활동 안내</small></div></a>
 <a href="/about/location.html"><div class="qi"><svg class="ico"><use href="#i-pin"/></svg></div><div><b>오시는 길</b><small>전의면 양지편길 13-6</small></div></a>
