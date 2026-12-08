@@ -1,4 +1,4 @@
-(function(){ /* 온라인 입주상담 신청 */
+(function(){ /* 온라인 입소상담 신청 */
   var f=document.getElementById('applyform');if(!f)return;
   var msg=document.getElementById('applymsg'),btn=f.querySelector('.ap-send');
   var FAIL='접수 여부를 확인하지 못했습니다. 다시 누르기 전에 전화(044-864-3015)로 확인해 주세요.';
@@ -7,7 +7,7 @@
   function notify(no){
     if(!no||!f.dataset.notify)return;
     fetch(f.dataset.notify,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({'_subject':'[세종빌] 새 입주상담 신청이 접수되었습니다','접수번호':no,'안내':'담당자 계정으로 접수대장을 확인해 주세요. 이 메일에는 개인정보를 담지 않았습니다.'})}).catch(function(){});
+      body:JSON.stringify({'_subject':'[세종빌] 새 입소상담 신청이 접수되었습니다','접수번호':no,'안내':'담당자 계정으로 접수대장을 확인해 주세요. 이 메일에는 개인정보를 담지 않았습니다.'})}).catch(function(){});
   }
   // '없음'을 고르면 나머지를 풀고, 다른 것을 고르면 '없음'을 풂
   f.addEventListener('change',function(e){

@@ -730,7 +730,7 @@ a.card{position:relative}
 .nypop-bar .nypop-today{background:transparent;color:#d8d2ca}
 .nypop-bar .nypop-close{background:#fff;color:var(--ink,#1F1D1B);font-weight:700}
 
-/* 온라인 입주상담 신청 */
+/* 온라인 입소상담 신청 */
 .ap{max-width:880px;margin:0 auto;padding-bottom:48px}
 .ap form{display:grid;gap:16px;margin-top:16px}
 .ap-lead{line-height:1.9;color:var(--ink2);font-size:1.05rem}
