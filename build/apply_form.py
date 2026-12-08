@@ -1,5 +1,7 @@
 # 온라인 입주상담 신청서. 칸의 name 은 접수 프로그램(앱스 스크립트)의 항목 이름과 똑같아야 합니다.
 APPLY_URL = 'https://script.google.com/macros/s/AKfycbzpOxnqhFatza-tM_yqhHJ_00eBmhyRveslu0Iy-Mxr0Qfa9KGbEzzmobMInVdV7MmN/exec'
+# 새 접수 알림 메일(폼스프리 「세종빌 입주상담 알림」 양식). 접수번호만 보냅니다.
+NOTIFY_URL = 'https://formspree.io/f/xvkrgbyk'
 
 
 def _lab(t, r):
@@ -101,7 +103,7 @@ def build(tel):
 <ol class="ap-flow" aria-label="상담 진행 순서"><li>1. 온라인 신청</li><li>2. 전화 연락</li><li>3. 대면상담</li></ol>
 <div class="ap-warn"><strong>꼭 확인해 주세요</strong><br>이 신청은 <b>상담 접수</b>이며 입주 확정이 아닙니다. 거주시설 이용은 시·군·구청에 별도로 신청하고 적격성 심사를 거쳐 결정됩니다.</div>
 <noscript><p class="ap-warn">이 화면에서 신청하려면 자바스크립트가 필요합니다. 전화({tel})로 상담해 주세요.</p></noscript>
-<form id="applyform" method="post" data-url="{APPLY_URL}">
+<form id="applyform" method="post" data-url="{APPLY_URL}" data-notify="{NOTIFY_URL}">
 {s1}{s2}{s3}{s4}{s5}{s6}{s7}
 <div class="ap-hp" aria-hidden="true"><label>홈주소<input type="text" name="홈주소" tabindex="-1" autocomplete="off"></label></div>
 <p id="applymsg" class="ap-msg" role="alert"></p>

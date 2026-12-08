@@ -3,6 +3,12 @@
   var msg=document.getElementById('applymsg'),btn=f.querySelector('.ap-send');
   var FAIL='접수 여부를 확인하지 못했습니다. 다시 누르기 전에 전화(044-864-3015)로 확인해 주세요.';
   btn.disabled=false;
+  // 새 접수 알림: 접수번호만 보냄. 실패해도 접수와 화면 표시에는 영향 없음
+  function notify(no){
+    if(!no||!f.dataset.notify)return;
+    fetch(f.dataset.notify,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({'_subject':'[세종빌] 새 입주상담 신청이 접수되었습니다','접수번호':no,'안내':'담당자 계정으로 접수대장을 확인해 주세요. 이 메일에는 개인정보를 담지 않았습니다.'})}).catch(function(){});
+  }
   // '없음'을 고르면 나머지를 풀고, 다른 것을 고르면 '없음'을 풂
   f.addEventListener('change',function(e){
     var t=e.target;if(t.type!=='checkbox'||!t.checked)return;
@@ -24,6 +30,7 @@
       .then(function(r){return r.json()}).then(function(r){
         clearTimeout(timer);
         if(!r.ok)return back(r.message||FAIL);
+        notify(r.message);
         document.getElementById('applyno').textContent=r.message;
         f.reset();f.hidden=true;var d=document.getElementById('applydone');d.hidden=false;d.scrollIntoView({block:'center'});d.focus({preventScroll:true});
       }).catch(function(){clearTimeout(timer);back(FAIL)});
