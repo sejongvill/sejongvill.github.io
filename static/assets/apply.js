@@ -15,6 +15,49 @@
     var g=t.closest('[data-group]');if(!g)return;
     g.querySelectorAll('input').forEach(function(x){if(x!==t&&(t.hasAttribute('data-none')||x.hasAttribute('data-none')))x.checked=false});
   });
+  // PC에서 영문 상태로 눌러도 한글(두벌식)로 입력. Caps Lock 을 켜면 영문 그대로
+  (function(){
+    if(!window.matchMedia||!matchMedia('(pointer:fine)').matches)return;
+    var K={q:'ㅂ',w:'ㅈ',e:'ㄷ',r:'ㄱ',t:'ㅅ',y:'ㅛ',u:'ㅕ',i:'ㅑ',o:'ㅐ',p:'ㅔ',a:'ㅁ',s:'ㄴ',d:'ㅇ',f:'ㄹ',g:'ㅎ',h:'ㅗ',j:'ㅓ',k:'ㅏ',l:'ㅣ',z:'ㅋ',x:'ㅌ',c:'ㅊ',v:'ㅍ',b:'ㅠ',n:'ㅜ',m:'ㅡ',Q:'ㅃ',W:'ㅉ',E:'ㄸ',R:'ㄲ',T:'ㅆ',O:'ㅒ',P:'ㅖ'};
+    var L='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',V='ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ',
+        T=['','ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ','ㄽ','ㄾ','ㄿ','ㅀ','ㅁ','ㅂ','ㅄ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+    var VV={'ㅗㅏ':'ㅘ','ㅗㅐ':'ㅙ','ㅗㅣ':'ㅚ','ㅜㅓ':'ㅝ','ㅜㅔ':'ㅞ','ㅜㅣ':'ㅟ','ㅡㅣ':'ㅢ'},
+        TT={'ㄱㅅ':'ㄳ','ㄴㅈ':'ㄵ','ㄴㅎ':'ㄶ','ㄹㄱ':'ㄺ','ㄹㅁ':'ㄻ','ㄹㅂ':'ㄼ','ㄹㅅ':'ㄽ','ㄹㅌ':'ㄾ','ㄹㅍ':'ㄿ','ㄹㅎ':'ㅀ','ㅂㅅ':'ㅄ'};
+    function syl(l,v,t){return String.fromCharCode(0xAC00+(L.indexOf(l)*21+V.indexOf(v))*28+T.indexOf(t))}
+    function split(c){var n=c.charCodeAt(0)-0xAC00;if(n<0||n>11171)return null;return [L[Math.floor(n/588)],V[Math.floor(n%588/28)],T[n%28]]}
+    // 앞 글자(prev)에 낱자(j)를 더한 결과
+    function add(prev,j){
+      var vowel=V.indexOf(j)>=0,p=prev&&split(prev);
+      if(!p){
+        if(prev&&vowel){if(L.indexOf(prev)>=0)return syl(prev,j,'');if(VV[prev+j])return VV[prev+j]}
+        return prev+j;
+      }
+      var l=p[0],v=p[1],t=p[2];
+      if(vowel){
+        if(!t)return VV[v+j]?syl(l,VV[v+j],''):prev+j;
+        var two=Object.keys(TT).filter(function(k){return TT[k]===t})[0];
+        return two?syl(l,v,two[0])+syl(two[1],j,''):syl(l,v,'')+syl(t,j,'');
+      }
+      if(!t)return T.indexOf(j)>0?syl(l,v,j):prev+j;
+      return TT[t+j]?syl(l,v,TT[t+j]):prev+j;
+    }
+    var last=null; // 방금 이 기능으로 넣은 위치
+    f.addEventListener('mousedown',function(){last=null});
+    f.addEventListener('focusout',function(){last=null});
+    f.addEventListener('keydown',function(e){
+      var el=e.target;
+      if(!(el.tagName==='TEXTAREA'||(el.tagName==='INPUT'&&el.type==='text'&&!el.inputMode)))return;
+      if(e.key==='Shift')return;
+      if(e.isComposing||e.ctrlKey||e.metaKey||e.altKey||!/^[a-zA-Z]$/.test(e.key)||e.getModifierState('CapsLock')){last=null;return}
+      e.preventDefault();
+      var j=K[e.key]||K[e.key.toLowerCase()],a=el.selectionStart,b=el.selectionEnd;
+      var join=last&&last.el===el&&last.pos===a&&a===b&&a>0,from=join?a-1:a;
+      var out=add(join?el.value.charAt(a-1):'',j);
+      if(el.maxLength>0&&el.value.length-(b-from)+out.length>el.maxLength)return;
+      el.setRangeText(out,from,b,'end');
+      last={el:el,pos:from+out.length};
+    });
+  })();
   f.addEventListener('submit',function(e){
     e.preventDefault();msg.textContent='';
     var miss=[].filter.call(f.querySelectorAll('[data-group]'),function(g){return !g.querySelector('input:checked')})[0];
