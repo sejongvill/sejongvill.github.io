@@ -768,3 +768,17 @@ a.card{position:relative}
 .ap-tel{text-align:center;margin-top:14px;color:var(--ink2)}
 .ap-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--red-soft);border-radius:18px;padding:22px 26px;margin-bottom:20px}
 @media (max-width:640px){.ap-grid{grid-template-columns:1fr}.ap-sec{padding:22px 16px}.ap-flow li{font-size:.88rem}}
+
+/* 메인 단추 움직이는 그림: 계속 반복, 사진 멈춤 단추로 함께 멈춤 */
+.hero2 .glass.calli .cta .btn{white-space:nowrap}
+.cta .art{width:34px;height:26px;flex:none;overflow:visible}
+.cta .art .door{fill:var(--red)}
+.cta .art .stripe{stroke:var(--red);stroke-width:3.5}
+.cta .art .rise,.cta .art .clap{transform-box:fill-box;transform-origin:center}
+.cta .art .rise{animation:cta-rise 2.4s ease-out infinite}
+.cta .art .clap{transform-origin:0 100%;animation:cta-clap 2.4s ease infinite}
+@keyframes cta-rise{0%{transform:translateY(9px) scale(.4);opacity:0}35%{transform:translateY(0) scale(1.2);opacity:1}70%{transform:translateY(-4px) scale(1);opacity:1}85%{opacity:.2}100%{transform:none;opacity:1}}
+@keyframes cta-clap{0%,70%,100%{transform:rotate(0)}30%{transform:rotate(-26deg)}48%{transform:rotate(0)}56%{transform:rotate(-9deg)}}
+@media (max-width:1365px){.hero2 .glass.calli .cta .btn{font-size:.88rem}.cta .art{width:26px;height:20px}.hero2 .glass.calli .cta{flex-wrap:nowrap;gap:8px}.hero2 .glass.calli .cta .btn{gap:6px;padding-left:11px;padding-right:11px}}
+.hero2.still .cta .art *{animation:none}
+@media (prefers-reduced-motion:reduce){.cta .art .rise,.cta .art .clap{animation:none}}

@@ -58,7 +58,7 @@
   var paused=false,pb=box.querySelector('.spause');
   if(box.querySelector('.sprev'))box.querySelector('.sprev').onclick=function(){go(i-1);start()};
   if(box.querySelector('.snext'))box.querySelector('.snext').onclick=function(){go(i+1);start()};
-  if(pb)pb.onclick=function(){paused=!paused;pb.textContent=paused?'▶':'❚❚';pb.setAttribute('aria-label',paused?'사진 넘기기 다시 시작':'사진 넘기기 멈춤');start()};
+  if(pb)pb.onclick=function(){paused=!paused;pb.textContent=paused?'▶':'❚❚';var hr=box.closest('.hero2');if(hr)hr.classList.toggle('still',paused);pb.setAttribute('aria-label',paused?'사진 넘기기와 그림 움직임 다시 시작':'사진 넘기기와 그림 움직임 멈춤');start()};
   function go(k){imgs[i].classList.remove('on');i=(k+imgs.length)%imgs.length;imgs[i].classList.add('on');imgs[i].querySelectorAll('img').forEach(function(x){x.loading='eager'});
     dots.querySelectorAll('button').forEach(function(b,n){b.setAttribute('aria-selected',n===i)})}
   function start(){clearInterval(t);if(paused)return;if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;t=setInterval(function(){go(i+1)},10000)}
