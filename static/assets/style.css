@@ -729,3 +729,46 @@ a.card{position:relative}
 .nypop-bar button{font:inherit;font-size:.88rem;border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
 .nypop-bar .nypop-today{background:transparent;color:#d8d2ca}
 .nypop-bar .nypop-close{background:#fff;color:var(--ink,#1F1D1B);font-weight:700}
+
+/* 온라인 입주상담 신청 */
+.qb{display:inline-block;margin-left:6px;background:var(--red);color:#fff;font-size:.72rem;font-weight:700;border-radius:20px;padding:2px 9px;vertical-align:2px;white-space:nowrap}
+.quick a:focus-visible .qb{background:#fff;color:#C8232C}
+@media (hover:hover){.quick a:hover .qb{background:#fff;color:#C8232C}}
+@media (max-width:900px){.quick .qb{margin-left:0}}
+.ap{max-width:880px;margin:0 auto;padding-bottom:48px}
+.ap form{display:grid;gap:16px;margin-top:16px}
+.ap-lead{line-height:1.9;color:var(--ink2);font-size:1.05rem}
+.ap-em{color:var(--red)}
+.ap-flow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;list-style:none;margin:20px 0 12px}
+.ap-flow li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 8px;text-align:center;font-weight:700}
+.ap-warn{background:var(--red-soft);border-radius:16px;padding:18px 22px;line-height:1.8}
+.ap-sec{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px 26px;min-width:0}
+.ap-sec h2{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-size:1.4rem}
+.ap-n{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--red-soft);color:var(--red);font-size:1rem;flex:none}
+.ap-desc{margin-top:6px;color:var(--ink2);font-size:.95rem}
+.ap-desc a,.ap-tel a{color:var(--red);text-decoration:underline}
+.ap-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+.ap .full{grid-column:1/-1}
+.ap-f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ap-lab{font-weight:700;font-size:.95rem}
+.ap-lab small{font-weight:400;color:var(--mute)}
+.ap-f input,.ap-f select,.ap-f textarea{font:inherit;width:100%;min-height:50px;border:1px solid var(--mute);border-radius:10px;padding:10px 12px;background:var(--card);color:var(--ink)}
+.ap fieldset{border:0;min-width:0}
+.ap legend{margin-bottom:8px}
+.ap-chips{display:flex;flex-wrap:wrap;gap:8px}
+.ap-chip{display:flex;align-items:center;gap:8px;min-height:46px;padding:6px 18px;border:1px solid var(--line);border-radius:999px;cursor:pointer}
+.ap-chip:has(input:checked){box-shadow:inset 0 0 0 2px var(--red);font-weight:700}
+.ap input[type=radio],.ap input[type=checkbox]{accent-color:var(--red);width:18px;height:18px;flex:none}
+.ap-info{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-size:.92rem;line-height:1.8;color:var(--ink2)}
+.ap-agree{background:var(--paper);border-radius:16px;padding:20px;font-size:.92rem;line-height:1.7}
+.ap-agree p{color:var(--ink2);margin:8px 0}
+.ap-ck{display:flex;gap:8px;align-items:center;min-height:44px;font-weight:700;font-size:.95rem}
+.ap-hp{position:absolute;left:-9999px}
+.ap-msg{color:var(--red);font-weight:700;text-align:center}
+.ap-msg:empty{display:none}
+.ap-send{justify-content:center;min-height:60px;font-size:1.1rem;width:100%}
+.ap-send[disabled]{opacity:.5;cursor:default}
+.ap-done{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:48px 24px;text-align:center;margin-top:16px;line-height:2}
+.ap-tel{text-align:center;margin-top:14px;color:var(--ink2)}
+.ap-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--red-soft);border-radius:18px;padding:22px 26px;margin-bottom:20px}
+@media (max-width:640px){.ap-grid{grid-template-columns:1fr}.ap-sec{padding:22px 16px}.ap-flow li{font-size:.88rem}}

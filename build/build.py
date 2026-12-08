@@ -87,7 +87,7 @@ NAV = [
     ('세종빌 소개', '/about/corp.html', [('법인 소개', '/about/corp.html'), ('인사말', '/about/greeting.html'), ('시설 소개', '/about/facility.html'), ('미션·비전', '/about/vision.html'),
                                         ('연혁', '/about/history.html'), ('조직·현황', '/about/org.html'), ('오시는 길', '/about/location.html')]),
     ('우리의 일상', '/days/services.html', [('주요 서비스', '/days/services.html'), ('일상 이야기', '/board/stories/'), ('금주의 식단', '/board/menu/'), ('주요 일정', '/board/schedule/')]),
-    ('입주 안내', '/admission.html', [('입주 조건·절차', '/admission.html')]),
+    ('입주 안내', '/admission.html', [('입주 조건·절차', '/admission.html'), ('온라인 입주상담 신청', '/apply.html')]),
     ('함께하기', '/together/support.html', [('후원 안내', '/together/support.html'), ('자원봉사 안내', '/together/volunteer.html'),
                                        ('아름다운 이웃', '/board/neighbors/'), ('문의하기', '/together/contact.html')]),
     ('알림·정보공개', '/board/notice/', [('공지사항', '/board/notice/'), ('정보공개', '/disclosure.html'), ('인권존중', '/board/rights/'), ('소식지', '/board/newsletter/')]),
@@ -253,7 +253,7 @@ home = f'''
 <div class="cta"><a class="btn red" href="/about/video.html">▶ 소개 영상 보기</a><a class="btn line" href="/together/support.html">후원으로 함께하기</a></div></div>
 </div></div></section>
 <nav class="quick" aria-label="바로가기"><div class="wrap">
-<a href="/admission.html"><div class="qi"><svg class="ico"><use href="#i-home"/></svg></div><div><b>입주 상담</b><small>조건 · 절차 · 서류</small></div></a>
+<a href="/admission.html"><div class="qi"><svg class="ico"><use href="#i-home"/></svg></div><div><b>입주 상담 <span class="qb">온라인 신청</span></b><small>조건 · 절차 · 신청</small></div></a>
 <a href="/together/support.html"><div class="qi"><svg class="ico"><use href="#i-heart"/></svg></div><div><b>후원 안내</b><small>계좌 복사 한 번으로</small></div></a>
 <a href="/together/volunteer.html"><div class="qi"><svg class="ico"><use href="#i-hand"/></svg></div><div><b>자원봉사</b><small>신청 · 활동 안내</small></div></a>
 <a href="/about/location.html"><div class="qi"><svg class="ico"><use href="#i-pin"/></svg></div><div><b>오시는 길</b><small>전의면 양지편길 13-6</small></div></a>
@@ -410,7 +410,7 @@ svc = ('<p class="lead" style="max-width:760px">세종빌은 사례회의를 통
 write('/days/services.html', page('주요 서비스', subpage(1, '주요 서비스', '주요 서비스', svc), 1))
 
 # ---------- 입주 ----------
-adm = f'''<div class="grid-cards" style="margin-top:0"><div class="box"><h4>입주 조건</h4><p>지적장애인</p></div><div class="box"><h4>입소 상담</h4><p><a href="tel:{TEL}"><b style="font-size:1.3rem;color:var(--red)">☎ {TEL}</b></a></p></div></div>
+adm = f'''<div class="ap-cta"><b>전화가 어려우시면 온라인으로 상담을 신청하세요.</b><a class="btn red" href="/apply.html">온라인 입주상담 신청</a></div><div class="grid-cards" style="margin-top:0"><div class="box"><h4>입주 조건</h4><p>지적장애인</p></div><div class="box"><h4>입소 상담</h4><p><a href="tel:{TEL}"><b style="font-size:1.3rem;color:var(--red)">☎ {TEL}</b></a></p></div></div>
 <h3 style="font-family:var(--serif);font-size:1.4rem;margin:48px 0 16px">입주 절차</h3>
 <ol class="steps"><li><b>입주 문의</b><span>전화 상담</span></li><li><b>방문 상담</b><span>내방 상담</span></li><li><b>1차 판정회의</b><span>예비거주 여부 결정</span></li>
 <li><b>예비거주</b><span>계약서 작성·비용 납부 후 4주간</span></li><li><b>가정방문 상담</b><span>예비거주 종료 후</span></li><li><b>2차 판정회의</b><span>입주 여부 결정</span></li><li><b>입주 및 서비스 지원</b><span>입주계약서 작성</span></li></ol>
@@ -418,6 +418,10 @@ adm = f'''<div class="grid-cards" style="margin-top:0"><div class="box"><h4>입�
 <div class="box"><ol style="padding-left:1.4em;line-height:2;color:var(--ink2)"><li>입소신청서</li><li>입소서약서</li><li>개인정보 수집·이용 동의서</li><li>주민등록등본</li><li>복지카드</li><li>주민등록초본</li><li>가족관계증명서</li><li>건강진단서</li></ol>
 <p class="note" style="margin-top:12px">신청서·서약서 양식은 전화로 문의해 주시면 안내해 드립니다.</p></div>'''
 write('/admission.html', page('입주 안내', subpage(2, '입주 안내', '입주 조건·절차', adm, '입주 조건·절차'), 2))
+
+import apply_form
+AVER = _h.md5(open(os.path.join(ROOT, 'static/assets/apply.js'), 'rb').read()).hexdigest()[:8]
+write('/apply.html', page('온라인 입주상담 신청', subpage(2, '온라인 입주상담 신청', '온라인 입주상담 신청', apply_form.build(TEL) + f'<script src="/assets/apply.js?v={AVER}" defer></script>'), 2, desc='세종빌 온라인 입주상담 신청 — 남성 지적장애인 거주시설'))
 
 # ---------- 함께하기 ----------
 sup = f'''<div class="split"><div><p class="quote">여러분의 작은 정성이<br>세종빌에 큰 힘이 됩니다</p><p class="lead">세종빌과 함께하는 사랑나누기에 동참해 주세요.</p>
@@ -452,10 +456,32 @@ contact = f'''<div class="grid-cards" style="margin-top:0">
 <div class="contact-visit"><img src="/assets/img/aerial.jpg" alt="세종빌 전경" loading="lazy"><div><h3 class="cv-title">언제든 편하게<br>찾아와 주세요</h3><p class="lead">{ADDR}</p><div class="cta"><a class="btn red" href="/about/location.html">오시는 길 보기</a><a class="btn line" href="/together/volunteer.html">자원봉사 안내</a></div></div></div>'''
 write('/together/contact.html', page('문의하기', subpage(3, '문의하기', '문의하기', contact), 3))
 
-write('/privacy.html', page('개인정보처리방침', subpage(4, '개인정보처리방침', '개인정보처리방침', '''<div class="prose"><p>세종빌 홈페이지는 회원가입이나 별도의 개인정보 입력 기능을 운영하지 않으며, 방문자의 개인정보를 수집하지 않습니다.</p>
+write('/privacy.html', page('개인정보처리방침', subpage(4, '개인정보처리방침', '개인정보처리방침', '''<div class="prose"><p>세종빌 홈페이지는 회원가입 없이 이용할 수 있습니다. 개인정보는 아래의 <b>온라인 입주상담 신청</b>과 직원 회원가입 신청, 전화·이메일 문의 때에만 받습니다.</p>
+<h3>온라인 입주상담 신청</h3>
+<p><b>목적</b>: 입주상담 연락, 상담 준비, 대기자 관리</p>
+<p><b>개인정보 항목</b>: 보호자 성명·관계·연락처·거주지역·통화 시간, 이용 희망자 성명·출생연도·성별·생활 장소·일상생활 정도, 학교·시설 이용 경험, 신청 내용</p>
+<p><b>민감정보 항목</b>(따로 동의): 장애유형·정도, 질환·복용약·알레르기, 행동 특성, 수급 여부, 서비스 지원 종합조사 이력·점수</p>
+<p><b>보유 기간과 파기</b>: 접수일로부터 1년. 기간이 지나거나 삭제를 요청하시면 복구할 수 없게 지웁니다.</p>
+<p><b>보관 장소</b>: 구글 워크스페이스(Google LLC)에 저장하며, 국외에 있는 서버에 보관될 수 있습니다. 담당자만 볼 수 있게 제한합니다.</p>
+<p><b>수집 방법</b>: 홈페이지 신청서. 주민등록번호는 받지 않습니다.</p>
+<h3>직원 회원가입 신청</h3>
+<p>이름·직책·이메일과 남기신 말을 가입 처리 목적으로만 받으며, 외부 양식 전송 서비스(Formspree)를 거쳐 전달됩니다. 가입 처리 후 신청 내용은 보관하지 않습니다.</p>
+<h3>제3자 제공</h3>
+<p>수집한 개인정보를 제3자에게 제공하지 않습니다. 다만 법률에 특별한 규정이 있는 경우는 예외입니다.</p>
+<h3>처리 위탁</h3>
+<p>입주상담 신청 자료의 저장과 알림 메일 발송에 구글 워크스페이스(Google LLC)를 이용합니다.</p>
+<h3>파기 절차와 방법</h3>
+<p>보유 기간이 지났거나 삭제 요청을 받으면 담당자가 접수대장에서 해당 자료를 지우고, 휴지통과 이전 기록에 남지 않도록 처리합니다. 출력물은 분쇄합니다.</p>
+<h3>안전성 확보 조치</h3>
+<p>접수 자료는 지정한 담당자 계정만 볼 수 있게 제한하고, 전송 구간은 암호화(HTTPS)하며, 알림 메일에는 신청자의 개인정보를 담지 않습니다.</p>
+<h3>권리와 행사 방법</h3>
+<p>본인 또는 법정대리인은 언제든지 개인정보의 열람·정정·삭제·처리정지를 요청하거나 동의를 철회할 수 있습니다. 아래 보호책임자에게 전화나 이메일로 요청하시면 확인 후 처리합니다.</p>
+<h3>개인정보 보호책임자</h3>
+<p>사무국장 이상욱 · 044-864-3015 · yengi363@naver.com</p>
+<h3>그 밖의 안내</h3>
 <p>전화·이메일로 문의하시면서 알려주신 정보는 문의 응대 목적으로만 이용하며, 목적이 끝나면 지체 없이 파기합니다.</p>
 <p>홈페이지에 게시하는 이용자 사진은 본인 또는 보호자의 동의를 받아 게시하며, 게시 중단을 원하시면 연락 주시는 즉시 삭제합니다.</p>
-<p>개인정보 관련 문의: 세종빌 사무국 044-864-3015 · yengi363@naver.com</p></div>''', '공지사항'), 4))
+<p>시행일: 2026년 12월 8일</p></div>''', '공지사항'), 4))
 
 # ---------- 게시판 ----------
 SECS = {'stories': 1, 'menu': 1, 'schedule': 1, 'neighbors': 3, 'notice': 4, 'rights': 4, 'newsletter': 4}
