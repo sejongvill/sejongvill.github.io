@@ -64,7 +64,16 @@ button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
 .quick .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
 .quick a{display:flex;gap:16px;align-items:center;padding:28px 24px;border-right:1px solid var(--line)}
 .quick a:first-child{border-left:1px solid var(--line)}
-.quick a:hover b{color:var(--red)}
+/* 바로가기: 마우스를 올리거나 키보드로 선택하면 빨간 바탕 */
+.quick a:focus-visible{background:#C8232C;color:#fff}
+.quick a:focus-visible small{color:#fff}
+.quick a:focus-visible .qi{background:#fff;color:#C8232C}
+@media (hover:hover){
+  .js .quick a.rv,.quick a{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1),background-color .2s,color .2s}
+  .quick a:hover{background:#C8232C;color:#fff;transition-delay:0s!important}
+  .quick a:hover small{color:#fff}
+  .quick a:hover .qi{background:#fff;color:#C8232C}
+}
 .qi{width:50px;height:50px;border-radius:50%;background:var(--red-soft);display:grid;place-items:center;color:var(--red);flex:none}
 .quick b{display:block;font-size:1.05rem}
 .quick small{color:var(--mute);font-size:.85rem}
