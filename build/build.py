@@ -162,7 +162,9 @@ def accts(cls=''):
     return ''.join(f'<div class="acct"><div><small>{a} · {b}</small><b>{n}</b></div><button class="copy" data-copy="{n}">계좌 복사</button></div>' for a, b, n in ACCTS)
 
 def thumb(p):
-    return make_thumb(p['images'][0]) if p['images'] else None
+    # 사진 → 없으면 미리보기 → 없으면 첨부된 그림 파일 순서로 대표 그림을 고른다
+    src = first_img(p)
+    return make_thumb(src) if src else None
 
 def fmt(d): return d.replace('-', '. ') + '.' if d else ''
 
