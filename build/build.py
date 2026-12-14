@@ -201,8 +201,8 @@ def cat(t):
         if k in t: return c
     return '알림'
 notices = ''.join(f'<li><a href="/board/notice/{p["id"]}.html"><span class="chip{" r" if cat(p["title"]) == "채용" else ""}">{cat(p["title"])}</span><span class="tt">{E(p["title"])}</span><time>{p["date"][5:].replace("-", ".")}</time></a></li>' for p in P['notice'][:5])
-DISC_KEYS = [('예산', '예산·결산'), ('결산', '예산·결산'), ('이사회', '회의록'), ('운영위원회', '회의록'), ('후원금', '후원금'), ('수의계약', '계약')]
-DISC_CATS = ['예산·결산', '회의록', '후원금', '계약', '기타 공개']
+DISC_KEYS = [('예산', '예산·결산'), ('결산', '예산·결산'), ('이사회', '회의록'), ('운영위원회', '운영위원회'), ('후원금', '후원금'), ('수의계약', '계약')]
+DISC_CATS = ['예산·결산', '회의록', '운영위원회', '후원금', '계약', '기타 공개']
 def disc_cat(p):
     """정보공개 말머리. 글에 말머리가 있으면 그대로, 없으면(예전 글) 제목으로 구분"""
     if isinstance(p, dict):
